@@ -32,9 +32,9 @@ This section defines your qBittorrent instance.
 
 | Variable | Definition                          | Required           |
 | :------- | :---------------------------------- | :----------------- |
-| `host`   | IP address of your qB installation. | <center>✅</center> |
-| `user`   | The user name of your qB's webUI.   | <center>❌</center> |
-| `pass`   | Thee password of your qB's webUI.   | <center>❌</center> |
+| `host`   | Hostname for qBittorrent Web API, `[http[s]://]localhost[:8080][/path]` e.g. `192.168.2.253:8080` or `https://mydomain.tld/qbittorrent` | <center>✅</center> |
+| `user`   | The username for your Qbittorrent's webui. Leave blank if no authentication is configured for qbm's host ip to access the webui.   | <center>❌</center> |
+| `pass`   | The password for your Qbittorrent's webui. Leave blank if no authentication is configured for qbm's host ip to access the webui. | <center>❌</center> |
 
 <br>
 
