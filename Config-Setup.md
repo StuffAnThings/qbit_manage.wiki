@@ -265,7 +265,7 @@ Provide webhook notifications based on event triggers
 
 Payload will be sent on any errors
 
-```yaml
+```json
 {
   "function": "run_error",     // Webhook Trigger keyword
   "title": str,                // Title of the Payload
@@ -279,7 +279,7 @@ Payload will be sent on any errors
 
 Payload will be sent at the start of the run
 
-```yaml
+```json
 {
   "function": "run_start",     // Webhook Trigger keyword
   "title": str,                // Title of the Payload
@@ -294,7 +294,7 @@ Payload will be sent at the start of the run
 
 Payload will be sent at the end of the run
 
-```yaml
+```json
 {
   "function": "run_end",                      // Webhook Trigger keyword
   "title": str,                               // Title of the Payload
@@ -327,7 +327,7 @@ Payload will be sent at the end of the run
 
 Payload will be sent when rechecking/resuming a torrent that is paused
 
-```yaml
+```json
 {
   "function": "recheck",             // Webhook Trigger keyword
   "title": str,                      // Title of the Payload
@@ -344,7 +344,7 @@ Payload will be sent when rechecking/resuming a torrent that is paused
 
 Payload will be sent when updating torrents with missing category
 
-```yaml
+```json
 {
   "function": "cat_update",          // Webhook Trigger keyword
   "title": str,                      // Title of the Payload
@@ -361,7 +361,7 @@ Payload will be sent when updating torrents with missing category
 
 Payload will be sent when updating torrents with missing tag
 
-```yaml
+```json
 {
   "function": "tag_update",                 // Webhook Trigger keyword
   "title": str,                             // Title of the Payload
@@ -378,7 +378,7 @@ Payload will be sent when updating torrents with missing tag
 
 Payload will be sent when Unregistered Torrents are found
 
-```yaml
+```json
 {
   "function": "rem_unregistered",          // Webhook Trigger keyword
   "title": str,                            // Title of the Payload
@@ -397,7 +397,7 @@ Payload will be sent when Unregistered Torrents are found
 
 Payload will be sent when trackers with errors are tagged/untagged
 
-```yaml
+```json
 {
   "function": "tag_tracker_error",                   // Webhook Trigger keyword
   "title": str,                                      // Title of the Payload
@@ -411,7 +411,7 @@ Payload will be sent when trackers with errors are tagged/untagged
 }
 ```
 
-```yaml
+```json
 {
   "function": "untag_tracker_error",                 // Webhook Trigger keyword
   "title": str,                                      // Title of the Payload
@@ -428,7 +428,7 @@ Payload will be sent when trackers with errors are tagged/untagged
 
 Payload will be sent when Orphaned Files are found and moved into the orphaned folder
 
-```yaml
+```json
 {
   "function": "rem_orphaned",          // Webhook Trigger keyword
   "title": str,                        // Title of the Payload
@@ -443,7 +443,7 @@ Payload will be sent when Orphaned Files are found and moved into the orphaned f
 
 Payload will be sent when no hard links are found for any files in a particular torrent
 
-```yaml
+```json
 {
   "function": "tag_nohardlinks",            // Webhook Trigger keyword
   "title": str,                             // Title of the Payload
@@ -458,7 +458,7 @@ Payload will be sent when no hard links are found for any files in a particular 
 
 Payload will be sent when hard links are found for any torrents that were previously tagged with `noHL`
 
-```yaml
+```json
 {
   "function": "untag_nohardlinks",          // Webhook Trigger keyword
   "title": str,                             // Title of the Payload
@@ -475,7 +475,7 @@ Payload will be sent when hard links are found for any torrents that were previo
 
 Payload will be sent when Share Limits are updated for a specific group
 
-```yaml
+```json
 {
   "function": "share_limits",               // Webhook Trigger keyword
   "title": str,                             // Title of the Payload
@@ -492,7 +492,7 @@ Payload will be sent when Share Limits are updated for a specific group
 
 Payload will be sent when `cleanup` flag is set to true and torrent meets share limit criteria.
 
-```yaml
+```json
 {
   "function": "cleanup_share_limits",       // Webhook Trigger keyword
   "title": str,                             // Title of the Payload
@@ -511,7 +511,7 @@ Payload will be sent when `cleanup` flag is set to true and torrent meets share 
 
 Payload will be sent when files are deleted/cleaned up from the various folders
 
-```yaml
+```json
 {
   "function": "cleanup_dirs",             // Webhook Trigger keyword
   "location": str,                        // Location of the folder that is being cleaned
