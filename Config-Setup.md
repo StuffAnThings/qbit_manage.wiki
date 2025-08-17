@@ -3,7 +3,19 @@
 
 The script utilizes a YAML config file to load information to connect to the various APIs you can connect with. Alternatively, you can configure qBit Manage using the [Web UI](Web-UI.md), which requires the [Web API](Web-API.md) to be enabled.
 
-By default, the script looks at `/config/config.yml` when running locally or `/app/config.yml` in docker for the Configuration File unless otherwise specified.
+## Default Configuration File Locations
+
+The script looks for the configuration file in different locations depending on your platform:
+
+### Local Installation (Platform-specific)
+- **Windows**: `%APPDATA%\qbit-manage\config.yml` (typically `C:\Users\<username>\AppData\Roaming\qbit-manage\config.yml`)
+- **macOS**: `~/Library/Application Support/qbit-manage/config.yml`
+- **Linux/Unix**: `~/.config/qbit-manage/config.yml` (or `$XDG_CONFIG_HOME/qbit-manage/config.yml` if XDG_CONFIG_HOME is set)
+
+### Docker Installation
+- `/app/config.yml` (inside the container)
+
+You can override the default location by using the `--config-file` or `-c` command line option to specify a custom path.
 
 A template Configuration File can be found in the repo [config/config.yml.sample](https://github.com/StuffAnThings/qbit_manage/blob/master/config/config.yml.sample).
 
@@ -265,7 +277,7 @@ Provide webhook notifications based on event triggers
 
 Payload will be sent on any errors
 
-```json
+```yaml
 {
   "function": "run_error",     // Webhook Trigger keyword
   "title": str,                // Title of the Payload
@@ -279,7 +291,7 @@ Payload will be sent on any errors
 
 Payload will be sent at the start of the run
 
-```json
+```yaml
 {
   "function": "run_start",     // Webhook Trigger keyword
   "title": str,                // Title of the Payload
@@ -294,7 +306,7 @@ Payload will be sent at the start of the run
 
 Payload will be sent at the end of the run
 
-```json
+```yaml
 {
   "function": "run_end",                      // Webhook Trigger keyword
   "title": str,                               // Title of the Payload
@@ -327,7 +339,7 @@ Payload will be sent at the end of the run
 
 Payload will be sent when rechecking/resuming a torrent that is paused
 
-```json
+```yaml
 {
   "function": "recheck",             // Webhook Trigger keyword
   "title": str,                      // Title of the Payload
@@ -344,7 +356,7 @@ Payload will be sent when rechecking/resuming a torrent that is paused
 
 Payload will be sent when updating torrents with missing category
 
-```json
+```yaml
 {
   "function": "cat_update",          // Webhook Trigger keyword
   "title": str,                      // Title of the Payload
@@ -361,7 +373,7 @@ Payload will be sent when updating torrents with missing category
 
 Payload will be sent when updating torrents with missing tag
 
-```json
+```yaml
 {
   "function": "tag_update",                 // Webhook Trigger keyword
   "title": str,                             // Title of the Payload
@@ -378,7 +390,7 @@ Payload will be sent when updating torrents with missing tag
 
 Payload will be sent when Unregistered Torrents are found
 
-```json
+```yaml
 {
   "function": "rem_unregistered",          // Webhook Trigger keyword
   "title": str,                            // Title of the Payload
@@ -397,7 +409,7 @@ Payload will be sent when Unregistered Torrents are found
 
 Payload will be sent when trackers with errors are tagged/untagged
 
-```json
+```yaml
 {
   "function": "tag_tracker_error",                   // Webhook Trigger keyword
   "title": str,                                      // Title of the Payload
@@ -411,7 +423,7 @@ Payload will be sent when trackers with errors are tagged/untagged
 }
 ```
 
-```json
+```yaml
 {
   "function": "untag_tracker_error",                 // Webhook Trigger keyword
   "title": str,                                      // Title of the Payload
@@ -428,7 +440,7 @@ Payload will be sent when trackers with errors are tagged/untagged
 
 Payload will be sent when Orphaned Files are found and moved into the orphaned folder
 
-```json
+```yaml
 {
   "function": "rem_orphaned",          // Webhook Trigger keyword
   "title": str,                        // Title of the Payload
@@ -443,7 +455,7 @@ Payload will be sent when Orphaned Files are found and moved into the orphaned f
 
 Payload will be sent when no hard links are found for any files in a particular torrent
 
-```json
+```yaml
 {
   "function": "tag_nohardlinks",            // Webhook Trigger keyword
   "title": str,                             // Title of the Payload
@@ -458,7 +470,7 @@ Payload will be sent when no hard links are found for any files in a particular 
 
 Payload will be sent when hard links are found for any torrents that were previously tagged with `noHL`
 
-```json
+```yaml
 {
   "function": "untag_nohardlinks",          // Webhook Trigger keyword
   "title": str,                             // Title of the Payload
@@ -475,7 +487,7 @@ Payload will be sent when hard links are found for any torrents that were previo
 
 Payload will be sent when Share Limits are updated for a specific group
 
-```json
+```yaml
 {
   "function": "share_limits",               // Webhook Trigger keyword
   "title": str,                             // Title of the Payload
@@ -492,7 +504,7 @@ Payload will be sent when Share Limits are updated for a specific group
 
 Payload will be sent when `cleanup` flag is set to true and torrent meets share limit criteria.
 
-```json
+```yaml
 {
   "function": "cleanup_share_limits",       // Webhook Trigger keyword
   "title": str,                             // Title of the Payload
@@ -511,7 +523,7 @@ Payload will be sent when `cleanup` flag is set to true and torrent meets share 
 
 Payload will be sent when files are deleted/cleaned up from the various folders
 
-```json
+```yaml
 {
   "function": "cleanup_dirs",             // Webhook Trigger keyword
   "location": str,                        // Location of the folder that is being cleaned
